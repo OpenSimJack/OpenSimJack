@@ -1,0 +1,28 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OpenSimJack.SDK", "OpenSimJack.SDK\OpenSimJack.SDK.csproj", "{EFCE7435-688B-426F-86BB-B83061011F78}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OpenSimJack.Plugin", "OpenSimJack.Plugin\OpenSimJack.Plugin.csproj", "{9F296860-D8D6-4C19-8495-46AE4776F40A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OpenSimJack.Tests", "OpenSimJack.Tests\OpenSimJack.Tests.csproj", "{54A167BA-BFFB-46EA-BA7F-24CEF36F2F86}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{EFCE7435-688B-426F-86BB-B83061011F78}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EFCE7435-688B-426F-86BB-B83061011F78}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EFCE7435-688B-426F-86BB-B83061011F78}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EFCE7435-688B-426F-86BB-B83061011F78}.Release|Any CPU.Build.0 = Release|Any CPU
+		{54A167BA-BFFB-46EA-BA7F-24CEF36F2F86}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{54A167BA-BFFB-46EA-BA7F-24CEF36F2F86}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{54A167BA-BFFB-46EA-BA7F-24CEF36F2F86}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{54A167BA-BFFB-46EA-BA7F-24CEF36F2F86}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9F296860-D8D6-4C19-8495-46AE4776F40A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9F296860-D8D6-4C19-8495-46AE4776F40A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9F296860-D8D6-4C19-8495-46AE4776F40A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9F296860-D8D6-4C19-8495-46AE4776F40A}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

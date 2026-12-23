@@ -1,0 +1,91 @@
+{
+    "pedals": {
+        "brake": {
+            "calibration": {
+                "calibrated": true,
+                "outputMax": 32767,
+                "outputMin": -32767,
+                "rawMax": 8917,
+                "rawMin": -21234
+            },
+            "curve": {
+                "points": [
+                    0,
+                    10,
+                    20,
+                    30,
+                    40,
+                    50,
+                    60,
+                    70,
+                    80,
+                    90,
+                    100
+                ],
+                "type": 0
+            },
+            "deadzoneBottom": 3,
+            "deadzoneTop": 0,
+            "filter": 2
+        },
+        "clutch": {
+            "calibration": {
+                "calibrated": true,
+                "outputMax": 32767,
+                "outputMin": -32767,
+                "rawMax": 789,
+                "rawMin": -14508
+            },
+            "curve": {
+                "points": [
+                    0,
+                    10,
+                    20,
+                    30,
+                    40,
+                    50,
+                    60,
+                    70,
+                    80,
+                    90,
+                    100
+                ],
+                "type": 0
+            },
+            "deadzoneBottom": 3,
+            "deadzoneTop": 3,
+            "filter": 2
+        },
+        "throttle": {
+            "calibration": {
+                "calibrated": true,
+                "outputMax": 32767,
+                "outputMin": -32767,
+                "rawMax": -9755,
+                "rawMin": -18569
+            },
+            "curve": {
+                "points": [
+                    0,
+                    10,
+                    20,
+                    30,
+                    40,
+                    50,
+                    60,
+                    70,
+                    80,
+                    90,
+                    100
+                ],
+                "type": 4
+            },
+            "deadzoneBottom": 3,
+            "deadzoneTop": 4,
+            "filter": 2
+        }
+    },
+    "profileName": "Default",
+    "signature": "SimJack Pedals",
+    "version": 1
+}

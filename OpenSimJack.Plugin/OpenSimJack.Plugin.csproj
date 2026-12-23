@@ -1,0 +1,25 @@
+﻿<Project ToolsVersion="Current" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition="'$(Configuration)'==''">Debug</Configuration>
+    <SimHubDir Condition="'$(SimHubDir)'==''">C:\Program Files (x86)\SimHub</SimHubDir>
+    <ProjectGuid>{9F296860-D8D6-4C19-8495-46AE4776F40A}</ProjectGuid>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <AssemblyName>OpenSimJack.Plugin</AssemblyName>
+    <RootNamespace>OpenSimJack.Plugin</RootNamespace>
+    <OutputType>Library</OutputType>
+    <OutputPath>bin\$(Configuration)\</OutputPath>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <Deterministic>true</Deterministic>
+    <Optimize Condition="'$(Configuration)'=='Release'">true</Optimize>
+    <DebugType Condition="'$(Configuration)'=='Debug'">full</DebugType>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System.Web.Extensions"/>
+    <EmbeddedResource Include="Languages\*.json"><LogicalName>Languages.%(Filename)%(Extension)</LogicalName></EmbeddedResource>
+    <Reference Include="System"/><Reference Include="System.Xml"/><Reference Include="System.Runtime.Serialization"/>
+    <Reference Include="System.Core"/><Reference Include="System.IO.Compression"/>
+    <ProjectReference Include="..\OpenSimJack.SDK\OpenSimJack.SDK.csproj"><Project>{EFCE7435-688B-426F-86BB-B83061011F78}</Project><Name>OpenSimJack.SDK</Name></ProjectReference><Reference Include="PresentationCore"/><Reference Include="PresentationFramework"/><Reference Include="System.Xaml"/><Reference Include="WindowsBase"/><Reference Include="SimHub.Plugins"><HintPath>$(SimHubDir)\SimHub.Plugins.dll</HintPath><Private>False</Private></Reference><Reference Include="GameReaderCommon"><HintPath>$(SimHubDir)\GameReaderCommon.dll</HintPath><Private>False</Private></Reference>
+    <EmbeddedResource Include="Panel.xaml"><LogicalName>Panel.xaml</LogicalName></EmbeddedResource><Compile Include="*.cs"/>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets"/>
+</Project>

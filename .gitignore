@@ -1,0 +1,29 @@
+# Visual Studio and .NET build output
+.vs/
+bin/
+obj/
+*.user
+*.suo
+*.dll
+*.exe
+*.pdb
+*.cache
+TestResults/
+
+# Local test output (keep fixture JSON and test sources)
+*.log
+/smoke/*.png
+/smoke/out-*.json
+/smoke/*.txt
+/smoke/*.zip
+
+# Captures, local diagnostics and packages
+*.pcap
+*.pcapng
+*.csv
+*.zip
+*.bak
+*.tmp
+*.bin
+Thumbs.db
+.DS_Store

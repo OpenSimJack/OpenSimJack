@@ -1,0 +1,23 @@
+<Project ToolsVersion="Current" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition="'$(Configuration)'==''">Debug</Configuration>
+    <SimHubDir Condition="'$(SimHubDir)'==''">C:\Program Files (x86)\SimHub</SimHubDir>
+    <ProjectGuid>{EFCE7435-688B-426F-86BB-B83061011F78}</ProjectGuid>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <AssemblyName>OpenSimJack.SDK</AssemblyName>
+    <RootNamespace>OpenSimJack.SDK</RootNamespace>
+    <OutputType>Library</OutputType>
+    <OutputPath>bin\$(Configuration)\</OutputPath>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <Deterministic>true</Deterministic>
+    <Optimize Condition="'$(Configuration)'=='Release'">true</Optimize>
+    <DebugType Condition="'$(Configuration)'=='Debug'">full</DebugType>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System"/>
+    <Reference Include="System.Core"/>
+    <Reference Include="HidSharp"><HintPath>$(SimHubDir)\HidSharp.dll</HintPath><Private>False</Private></Reference>
+    <Compile Include="*.cs"/>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets"/>
+</Project>
