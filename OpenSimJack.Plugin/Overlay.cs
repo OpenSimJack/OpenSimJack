@@ -51,13 +51,14 @@ namespace OpenSimJack.Plugin {
         pulse.Visibility=actions.Length==0 || capture!=null?Visibility.Visible:Visibility.Collapsed;
         pulse.IsIndeterminate=actions.Length==0;
         shade.Visibility=Visibility.Visible;
+        RenderUpdates();
         Part<ScrollViewer>("ModalScroll").ScrollToTop();
     }
     void DismissOverlay(){
         conflict=problem=false;
         pulse.IsIndeterminate=false;
         shade.Visibility=Visibility.Collapsed;strip.Visibility=Visibility.Collapsed;
-        Part<DockPanel>("Workspace").IsEnabled=true;UpdateLinkScreen();
+        Part<DockPanel>("Workspace").IsEnabled=true;UpdateLinkScreen();RenderUpdates();
     }
     void Problem(string title,string message){
         problem=true;
@@ -75,6 +76,7 @@ namespace OpenSimJack.Plugin {
         Changed();
     }
     void Begin(int index){
+        if(UsbBlocked)return;
         lock(gate){
             if(!loaded || !online || !sensors || capture!=null || reading || writing || shade.Visibility==Visibility.Visible)return;
             selected=index;tab=index;
@@ -87,6 +89,7 @@ namespace OpenSimJack.Plugin {
         }
     }
     void StartCapture(){
+        if(UsbBlocked)return;
         lock(gate){
             var card=cards[selected];
             sticky=false;Notify("");

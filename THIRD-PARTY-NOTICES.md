@@ -1,6 +1,6 @@
 # Third-party components
 
-This inventory covers the Windows build based on OpenSimJack 0.22.2 alpha. The two OpenSimJack DLLs are built from the accompanying source. The package does not include third-party executables or libraries.
+This inventory covers the Windows build of OpenSimJack 0.23.0-beta.1. The two OpenSimJack DLLs are built from the [corresponding source](https://github.com/OpenSimJack/OpenSimJack/tree/v0.23.0-beta.1). The package does not include third-party executables or libraries.
 
 | Component | Purpose | Source and distribution |
 |---|---|---|

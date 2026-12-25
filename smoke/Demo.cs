@@ -339,7 +339,7 @@ class Smoke {
     var measured=(TextBlock)ct.GetField("liveInput",flags).GetValue(brakeItem);
     Action<int?,string> checkOutput=(v,expected)=>{
         ct.GetMethod("Tick").Invoke(brakeItem,new object[]{0.0,v,0});
-        if(predicted.Text!="Saída prevista   "+expected)throw new Exception(predicted.Text);
+        if(predicted.Text!="Saída   "+expected)throw new Exception(predicted.Text);
     };
     checkOutput(200,"0,0%");
     if(!measured.Text.EndsWith("2,0%"))throw new Exception("raw input");
@@ -474,10 +474,35 @@ class Smoke {
     sample(-13496);checkOfflineLock();
     if(!retryRead.IsEnabled || retryRead.Visibility!=System.Windows.Visibility.Visible)throw new Exception("retry hidden");
     draw("link-failed.png");
-    identify(known,"2.5.0");
-    field("readIssue").SetValue(d,"firmware");
-    sample(-13496);checkOfflineLock();
-    if(!((TextBlock)root.FindName("LinkHint")).Text.Contains("2.5.1"))throw new Exception("unsupported version");
+    var discord=(Button)root.FindName("OpenDiscord");
+    var hint=(TextBlock)root.FindName("LinkHint");
+    var title=(TextBlock)root.FindName("LinkTitle");
+    var titles=new System.Collections.Generic.HashSet<string>();
+    foreach(var lang in new[]{"en-US","de-DE","fr-FR","es-ES","it-IT","pt-BR"}){
+        identify(known,null);
+        field("readIssue").SetValue(d,"link.unverified");
+        language(lang);sample(-13496);checkOfflineLock();
+        if(!retryRead.IsEnabled || retryRead.Visibility!=System.Windows.Visibility.Visible ||
+           discord.Visibility!=System.Windows.Visibility.Collapsed)throw new Exception("retry firmware "+lang);
+        string previous=null;
+        foreach(var fwTest in new[]{"2.5.2","2.5.0"}){
+            identify(known,fwTest);
+            field("readIssue").SetValue(d,"firmware");
+            sample(-13496);checkOfflineLock();
+            if(!hint.Text.Contains(fwTest) || !hint.Text.Contains("2.5.1") ||
+               retryRead.Visibility!=System.Windows.Visibility.Collapsed || retryRead.IsEnabled ||
+               discord.Visibility!=System.Windows.Visibility.Visible || !discord.IsEnabled ||
+               !discord.Content.ToString().Contains("Discord") || write.IsEnabled || applyButton.IsEnabled)
+                throw new Exception("unsupported version "+lang+" "+fwTest+" "+hint.Text+" "+retryRead.Visibility+" "+discord.Visibility+" "+discord.Content+" "+write.IsEnabled+" "+applyButton.IsEnabled);
+            string normalized=hint.Text.Replace(fwTest,"VERSION");
+            if(previous!=null && previous!=normalized)throw new Exception("firmware mismatch "+lang);
+            previous=normalized;
+        }
+        titles.Add(title.Text);
+        resize(445,710,"firmware-"+lang);
+    }
+    if(titles.Count!=6)throw new Exception("firmware translations");
+    Console.WriteLine("Firmware overlay: six languages, unknown, older and newer OK");
     resize(445,710,"link-firmware");
     click(gear);
     if(linkScreen.Visibility!=System.Windows.Visibility.Collapsed || !g.IsEnabled)throw new Exception("settings after failure");

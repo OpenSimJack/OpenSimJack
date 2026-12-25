@@ -1,71 +1,83 @@
-# OpenSimJack
+# <img src="docs/images/icon.svg" width="40" alt=""> OpenSimJack
 
-Configure SimJack pedals from SimHub on Windows. Monitor live pedal input, calibrate the sensors, adjust dead zones and response curves, and keep profiles on your PC.
+[Português (Brasil)](README.pt-BR.md) · [User guide](docs/UserGuide.md) · [Discord](https://discord.gg/2UTfEWSp27) · [Changelog](CHANGELOG.md)
 
-**Distribution preview for 0.23.0 · Based on 0.22.2 alpha**  
-Copyright (c) 2026 Deivd Arantes
+Configure SimJack pedals in SimHub on Windows. OpenSimJack is free and open source.
 
-This snapshot prepares the licensing and attribution files. The assemblies retain version 0.22.2.0. If you already use 0.22.2, you do not need to reinstall it for these documentation changes.
+## [Download OpenSimJack 0.23.0 Beta 1 for Windows (.zip)](https://github.com/OpenSimJack/OpenSimJack/releases/download/v0.23.0-beta.1/OpenSimJack-0.23.0-beta.1.zip)
 
-[Guia em português](README.pt-BR.md) · [Contributing](CONTRIBUTING.md) · [Third-party notices](THIRD-PARTY-NOTICES.md)
+On the [release page](https://github.com/OpenSimJack/OpenSimJack/releases/tag/v0.23.0-beta.1), under **Assets**, choose **OpenSimJack-0.23.0-beta.1.zip**. The **Source code** archives are for developers.
 
-## Check your controller
+The ZIP contains just `OpenSimJack.Plugin.dll` and `OpenSimJack.SDK.dll` at the top level. Both are required. All six languages are built in.
 
-The tested setup uses SimHub 9.13.14 and a controller from a SimJack Ultimate pedal set. USB identification describes the controller and cannot confirm the physical pedal model.
+> **Beta** · Only firmware **2.5.1** has been validated for writing settings. Check your controller before making changes.
 
-| Write check | Validated value |
+![Throttle, brake and clutch with separate response curves](docs/images/pedals-en-US.png)
+
+*Beta 1 with simulated readings. The values shown are examples.*
+
+## What you can do
+
+- Monitor pedal input and preview the effect of dead zones and response curves.
+- Calibrate each sensor, adjust smoothing and set an estimated maximum brake load in kg or lb.
+- Save local profiles and write settings to one pedal or all visible pedals.
+
+## Compatibility
+
+You need Windows and [SimHub](https://www.simhubdash.com/). The controller tested came from a SimJack Ultimate set. USB identifies the controller, so the pedal model alone cannot confirm compatibility.
+
+| Controller check | Validated value |
 |---|---|
 | USB product | Simjack Pedals |
-| Vendor and product IDs | 314B / 012A |
-| USB revision | 0200 |
-| Firmware | 2.5.1 |
-| Configuration | 0x0206 with valid CRC |
+| VID / PID | `314B` / `012A` |
+| USB revision | `0200` |
+| Firmware | `2.5.1` |
+| Configuration | `0x0206` with valid CRC |
 
-Writes also require a valid device identity and an unambiguous connection. Newer firmware requires separate validation. Do not bypass the compatibility checks.
+Writing requires a single identifiable controller and a valid serial number. Older, newer or unconfirmed firmware blocks writes. The plugin does not update firmware.
 
-## Install or roll back
+## Installation
 
-1. Install [SimHub](https://www.simhubdash.com/) separately. Close the simulator, SimJack Control and SimHub completely.
-2. Keep any previous pair of OpenSimJack DLLs outside the SimHub directory. Move a legacy User.SimJack.dll out of that directory if present.
-3. Copy **OpenSimJack.Plugin.dll** and **OpenSimJack.SDK.dll** from the package's Plugin folder next to SimHubWPF.exe. Always use both files from the same build.
-4. Start SimHub, enable OpenSimJack and open its panel. Wait for the first read. Move one pedal at a time and verify the displayed output before making changes.
+1. Install SimHub separately. Close your simulator, SimJack Control and SimHub completely.
+2. Extract `OpenSimJack-0.23.0-beta.1.zip`. If you have an older `User.SimJack.dll`, move it outside the SimHub folder.
+3. Copy **both DLLs** directly into the folder containing `SimHubWPF.exe`, usually `C:\Program Files (x86)\SimHub\`. No subfolder or JSON files are required.
+4. Start SimHub, enable OpenSimJack and open its panel. Wait for the first reading. Press and release each pedal separately to check its response.
 
-To roll back, close SimHub, remove the two new DLLs and restore the previous pair. Rolling back the plugin does not restore values saved to the controller.
+## Updates, rollback and removal
 
-## Save changes deliberately
+When you open the panel, automatic checks query GitHub at most once every 24 hours. Use **Settings → Updates → Check now** for a manual check or disable automatic checks there. **Download update** opens the download in your browser. Installation is manual.
 
-| Action | Effect |
+- **Update** — Save your profile, close SimHub and keep a copy of both old DLLs outside its folder. Extract the new ZIP and replace both DLLs together.
+- **Roll back** — With SimHub closed, restore both previous DLLs. This leaves settings written to the pedals unchanged.
+- **Uninstall** — Close SimHub and remove the two OpenSimJack DLLs. Profiles and backups remain in `%LOCALAPPDATA%\OpenSimJack`.
+
+## First steps
+
+| Action | Result |
 |---|---|
-| Save profile | Updates the profile on your PC without sending settings to the pedals |
-| Save to pedal | Writes the selected pedal and preserves pending edits on the others |
-| Apply to pedals | Writes the current settings for the enabled pedals without overwriting the PC profile |
-| Refresh | Reads the controller again |
+| Save profile | Saves your settings on the PC only. |
+| Save to pedal | Writes one pedal and preserves pending edits on the others. |
+| Apply to pedals | Writes the current settings for visible pedals. The PC profile stays unchanged. |
+| Refresh | Reads settings from the controller again. |
 
-Opening the panel for the first time starts USB monitoring. Switching panels or minimizing SimHub keeps the session and pending edits. A normal cable reconnection reloads the controller and may discard unsaved edits. Save a profile before disconnecting.
+Save your profile before unplugging. Keep SimHub open and the USB cable connected until verification finishes. If a write is unconfirmed, read the controller again before deciding what to do. See the [user guide](docs/UserGuide.md).
 
-Calibration takes up to 15 seconds. Review the proposed limits before confirming. Confirmation updates the local preview. Writing to the controller is a separate action. Brake force is an estimate based on sensor counts.
+## Demo mode
 
-Keep the cable connected and SimHub running until verification finishes. If a write is unconfirmed, read the same controller again before deciding what to do. The plugin never retries a write automatically.
+If no controller is connected or firmware is unsupported, select **Demo mode** to explore temporary settings. USB communication, calibration and writing are disabled in this mode. A disconnection never starts it automatically.
 
-## Diagnostics
+## Languages
 
-Open settings and expand Diagnostics. WARNING is the default. DEBUG records USB timing and calibration details. Export creates a local ZIP with a report and available logs. Review it before sharing. The report masks the USB serial number. Profiles and backups are excluded.
+English, Brazilian Portuguese, Spanish, French, German and Italian. Choose a language or automatic detection in settings.
 
-## Build and test
+## Support
 
-Use Visual Studio MSBuild, the .NET Framework 4.8 Developer Pack and a local SimHub installation. Run these commands from the directory containing OpenSimJack.sln in a Developer PowerShell session.
-
-```powershell
-MSBuild OpenSimJack.sln /p:Configuration=Release
-.\OpenSimJack.Tests\bin\Release\OpenSimJack.Tests.exe
-```
-
-For a custom install path, pass `/p:SimHubDir="D:\SimHub"` to MSBuild. The output is in `OpenSimJack.Plugin\bin\Release`. The full local test script, `Validate.ps1`, expects Visual Studio 18 Community and the default SimHub path. Review those paths before running it elsewhere. The simulated tests do not replace hardware validation.
+Join the [OpenSimJack Discord](https://discord.gg/2UTfEWSp27). Use `#help` for help, `#bug-reporting` for bugs, `#feature-requests` for ideas and `#releases` for announcements. Remove personal details from logs before sharing.
 
 ## License and identity
 
-The original OpenSimJack software is licensed under the [GNU General Public License, version 3 only](LICENSE) with an [additional permission for SimHub interoperability](SIMHUB-EXCEPTION.md). This includes the original source, build and test scripts, panel markup and bundled project translations. Files without inline notices follow the same terms unless separately identified. The complete corresponding project source and build files are included alongside the Plugin directory.
+Copyright (c) 2026 Deivd Arantes
 
-Commercial distribution is permitted subject to the license. If you distribute binaries, meet the GPL's source obligations and preserve the applicable notices. This software comes without warranty to the extent permitted by law.
+[GPL-3.0-only](LICENSE) · [SimHub exception](SIMHUB-EXCEPTION.md) · [Third-party notices](THIRD-PARTY-NOTICES.md) · [Branding](TRADEMARKS.md)
 
-The [name and logo policy](TRADEMARKS.md) describes how to identify independent versions. OpenSimJack is an independent project. No sponsorship or endorsement is claimed.
+OpenSimJack is an independent project without affiliation, sponsorship or endorsement from SimJack or SimHub. Distributed without warranty to the extent permitted by law.

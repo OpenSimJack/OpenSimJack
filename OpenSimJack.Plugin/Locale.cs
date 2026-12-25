@@ -56,9 +56,9 @@ namespace OpenSimJack.Plugin {
         Version parsed;
         if(!Version.TryParse(version,out parsed) || parsed.Build<0 || parsed.Revision>=0 || parsed.ToString()!=version)
             return this["device.firmware_unconfirmed_click_refresh_to_retry"];
-        return "Firmware "+version+(parsed.CompareTo(new Version(ControllerInfo.MinimumFirmware))<0
-            ?this["device.incompatible_minimum_required_version"]+ControllerInfo.MinimumFirmware+"."
-            :this["device.has_not_been_validated_changes_are_blocked"]);
+        return this["firmware.explanation"]+"\n\n"+
+            string.Format(Culture,this["firmware.versions"],version,ControllerInfo.ValidatedFirmware)+
+            "\n\n"+this["firmware.locked"];
     }
     public string Error(string message){
         if(string.IsNullOrEmpty(message))return message;

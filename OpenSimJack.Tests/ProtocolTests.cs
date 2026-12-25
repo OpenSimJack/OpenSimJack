@@ -81,7 +81,7 @@ class ProtocolTests
                 throw new Exception("pre-write sequence "+version);
             if(seen!=version || loaded!=allow || !output.SequenceEqual(allow?new byte[]{48,3,3}:new byte[]{48}))
                 throw new Exception("firmware gate "+version);
-            if(!allow && !result.Contains(version==null?"confirmar":version=="2.5.0" || version=="2.0.6"?"incompatível":"não validado"))
+            if(!allow && !result.Contains(version==null?"confirmar":"não validado"))
                 throw new Exception(result);
         }
         foreach(var invalid in new[]{"","2.5","2.5.1.0","2.5.1-beta","02.5.1"})

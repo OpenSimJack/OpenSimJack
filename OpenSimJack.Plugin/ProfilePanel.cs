@@ -64,7 +64,7 @@ namespace OpenSimJack.Plugin {
             return win.ShowDialog()==true?box.Text.Trim():null;
         }
         ContextMenu profileMenu;
-        bool CanEditProfile=>loaded && online && sensors && profileBar.IsEnabled;
+        bool CanEditProfile=>!UsbBlocked && loaded && online && sensors && profileBar.IsEnabled;
         void Safe(Action run){
             if(!CanEditProfile)return;
             try{run();}catch(Exception ex){

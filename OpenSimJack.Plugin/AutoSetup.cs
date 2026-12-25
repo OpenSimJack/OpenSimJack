@@ -53,7 +53,7 @@ namespace OpenSimJack.Plugin {
             field("PID",info.Pid.ToString("X4"));
             field(L["status.usb_revision"],info.Revision<0?"—":info.Revision.ToString("X4"));
         }
-        bool Writable => controller!=null && controller.CanWrite(currentFirmware) &&
+        bool Writable => !UsbBlocked && controller!=null && controller.CanWrite(currentFirmware) &&
             string.Equals(controller.Serial,serial,StringComparison.OrdinalIgnoreCase);
         void Identify(ControllerInfo info,string version,bool valid){
             controller=info;currentFirmware=version;
@@ -74,7 +74,7 @@ namespace OpenSimJack.Plugin {
             deviceAccess.Foreground=allowed?Brushes.Turquoise:Brushes.Orange;
         }
         TextBlock footer,linkInfo;
-        const string PluginVersion="OpenSimJack 0.22.2 alpha";
+        const string PluginVersion="OpenSimJack "+InstalledVersion;
         UniformGrid diagnosticCards;
         Pedal[] onDisk;
         void SetupLayout(ScrollViewer root,string path){
@@ -114,6 +114,7 @@ namespace OpenSimJack.Plugin {
         }
         void ShowState(){
             if(choose==null || baseline==null)return;
+            if(Preview){PreviewLabels();return;}
             bool diff=false,edited=false;
             for(int i=0;i<3;i++){
                 bool changed=i<Channels && NewSettings(i);
@@ -191,10 +192,12 @@ namespace OpenSimJack.Plugin {
             return true;
         }
         async Task ReadUsb(bool automatic){
+            if(UsbBlocked)return;
             if(reading || writing || capture!=null || pending!=null || end.IsCancellationRequested)return;
             if(!draining.IsCompleted || conflict || problem)return;
             if(!automatic && protectedSerial==null && !CanReplace())return;
 
+            if(UsbBlocked)return;
             int mark=revision;
             autoRead.Consume();reading=true;readIssue=null;
             columns.IsEnabled=read.IsEnabled=import.IsEnabled=export.IsEnabled=drop.IsEnabled=false;

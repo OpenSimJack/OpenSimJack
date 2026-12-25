@@ -75,11 +75,11 @@ namespace OpenSimJack.Plugin
             Buttons();
         }
         async void RestartLink(bool automatic){
-            if(writing || reading || capture!=null || !draining.IsCompleted || end.IsCancellationRequested)return;
+            if(UsbBlocked || writing || reading || capture!=null || !draining.IsCompleted || end.IsCancellationRequested)return;
             int mark=revision;
             if(!automatic && Question(L["usb.restart_pedal_usb_only_no_settings_will"],
                 "OpenSimJack",MessageBoxButton.YesNo)!=MessageBoxResult.Yes)return;
-            if(mark!=revision || writing || reading || end.IsCancellationRequested || (online && sensors)){
+            if(UsbBlocked || mark!=revision || writing || reading || end.IsCancellationRequested || (online && sensors)){
                 if(automatic)EndUsb();
                 return;
             }
@@ -177,7 +177,16 @@ namespace OpenSimJack.Plugin
         StackPanel editTools,editPage;
         TextBlock linkTitle,linkHint;
         ProgressBar linkProgress;
-        Button retryRead;
+        Button retryRead,openDiscord;
+        const string DiscordUrl="https://discord.gg/2UTfEWSp27";
+        void OpenCommunity(object sender,RoutedEventArgs e){
+            if(readIssue!="firmware" || !LinkConnected || loaded)return;
+            try{
+                System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(DiscordUrl){UseShellExecute=true});
+            }catch(Exception ex) when(ex is System.ComponentModel.Win32Exception || ex is InvalidOperationException || ex is System.Security.SecurityException){
+                MessageBox.Show(L["firmware.open_failed"]+"\n"+DiscordUrl,"OpenSimJack",MessageBoxButton.OK,MessageBoxImage.Warning);
+            }
+        }
         bool? editLocked;
         string readIssue;
         void SetupLinkScreen(){
@@ -185,7 +194,13 @@ namespace OpenSimJack.Plugin
             editTools=Part<StackPanel>("Tools");editPage=Part<StackPanel>("PedalPage");
             linkTitle=Part<TextBlock>("LinkTitle");linkHint=Part<TextBlock>("LinkHint");
             linkProgress=Part<ProgressBar>("LinkProgress");retryRead=Part<Button>("RetryRead");
+            openDiscord=Part<Button>("OpenDiscord");
+            openDiscord.Click+=OpenCommunity;
+            SetupPreview();
             retryRead.Click+=async (s,e)=>{
+#if DEBUG
+                if(Simulating && !demo && readIssue=="link.unverified"){Simulate();return;}
+#endif
                 if(online && sensors && !loaded && !reading && !writing && draining.IsCompleted)
                     await ReadUsb(true);
             };
@@ -193,9 +208,10 @@ namespace OpenSimJack.Plugin
         }
         void UpdateLinkScreen(){
             if(linkScreen==null)return;
-            bool connected=online && sensors;
+            PreviewLabels();
+            bool connected=LinkConnected;
             if(!connected)readIssue=null;
-            bool locked=!connected || !loaded;
+            bool locked=!Preview && (!connected || !loaded);
             if(locked && profileMenu!=null){profileMenu.IsOpen=false;profileMenu=null;}
             if(editLocked!=locked){editLocked=locked;editTools.IsEnabled=editPage.IsEnabled=!locked;}
             bool show=locked && editPage.Visibility==Visibility.Visible && shade.Visibility!=Visibility.Visible;
@@ -205,15 +221,19 @@ namespace OpenSimJack.Plugin
             linkProgress.IsIndeterminate=show && !failed;
             if(!show)return;
             linkProgress.Visibility=failed?Visibility.Collapsed:Visibility.Visible;
-            retryRead.Visibility=failed?Visibility.Visible:Visibility.Collapsed;
-            retryRead.IsEnabled=failed && draining.IsCompleted;
+            bool firmwareBlocked=failed && readIssue=="firmware";
+            bool canRetry=failed && !firmwareBlocked && readIssue!="device.unverified_controller" && readIssue!="simulation.invalid";
+            openDiscord.Visibility=firmwareBlocked?Visibility.Visible:Visibility.Collapsed;
+            openDiscord.Content=L["firmware.discord"];
+            retryRead.Visibility=canRetry?Visibility.Visible:Visibility.Collapsed;
+            retryRead.IsEnabled=canRetry && draining.IsCompleted;
             retryRead.Content=L["link.retry"];
             if(!connected){
                 linkTitle.Text=L["link.offline"];
                 linkHint.Text=L["link.waiting"]+"\n"+L["link.hint"];
             }else if(failed){
-                linkTitle.Text=L[readIssue=="firmware" || readIssue=="device.unverified_controller"?"link.blocked":"status.read_unavailable"];
-                linkHint.Text=readIssue=="firmware"?L.Firmware(currentFirmware):L[readIssue];
+                linkTitle.Text=L[firmwareBlocked?"firmware.title":readIssue=="device.unverified_controller"?"link.blocked":"status.read_unavailable"];
+                linkHint.Text=firmwareBlocked?L.Firmware(currentFirmware)+"\n\n"+L["firmware.community"]:L[readIssue];
             }else{
                 linkTitle.Text=L["link.detecting"];
                 linkHint.Text=L["device.keep_pedals_connected"];
@@ -221,12 +241,12 @@ namespace OpenSimJack.Plugin
         }
         void Buttons(){
             UpdateLinkScreen();
-            if(tabs!=null)tabs.IsEnabled=capture==null && loaded && online && sensors;
+            if(tabs!=null)tabs.IsEnabled=Preview || capture==null && loaded && online && sensors;
             gear.IsEnabled=!reading && !writing && capture==null && pending==null;
-            recover.Visibility=(controller==null || controller.CanQuery) && (!online || !sensors) && !writing && pending==null && capture==null && !reading && draining.IsCompleted ? Visibility.Visible:Visibility.Collapsed;
+            recover.Visibility=!UsbBlocked && (controller==null || controller.CanQuery) && (!online || !sensors) && !writing && pending==null && capture==null && !reading && draining.IsCompleted ? Visibility.Visible:Visibility.Collapsed;
             bool ready=!conflict && !problem && draining.IsCompleted && protectedSerial==null && Writable && loaded && !writing && capture==null && read.IsEnabled && online && sensors && PedalWrite.Valid(serial) && original!=null;
 
-            profileBar.IsEnabled=!writing && capture==null && read.IsEnabled && pending==null;
+            profileBar.IsEnabled=!UsbBlocked && !writing && capture==null && read.IsEnabled && pending==null;
             applyAll.IsEnabled=ready && Enumerable.Range(0,Channels).Any(NewSettings);
             choose.IsEnabled=loaded;
             import.IsEnabled=loaded && profileBar.IsEnabled;
@@ -238,6 +258,7 @@ namespace OpenSimJack.Plugin
             return items;
         }
         async void SavePedal(int index){
+            if(UsbBlocked)return;
             bool all=index==-1;
             var write=all?applyAll:cards[index].Save;
             Buttons();
@@ -336,7 +357,7 @@ namespace OpenSimJack.Plugin
         }
         void Changed(){
             Buttons();
-            drop.IsEnabled=Dirty;
+            drop.IsEnabled=!UsbBlocked && Dirty;
             ShowState();
         }
         void Set(Pedal[] models){
@@ -384,9 +405,9 @@ namespace OpenSimJack.Plugin
             }
             baseline=cards.Select(c=>c.Model.Copy()).ToArray();
             SetupProfiles(root);
-            drop.Click+=(s,e)=>{Set(baseline);if(original!=null)MatchUsbProfile();else SelectProfile(null);};
+            drop.Click+=(s,e)=>{if(UsbBlocked)return;Set(baseline);if(original!=null)MatchUsbProfile();else SelectProfile(null);};
             SetupLayout(root,Path.Combine(Path.GetDirectoryName(SettingPath),"clutch.settings"));
-            SetupExtras(root);SetupOverlay();SetupLinkScreen();SetupLogs();SetupLanguage();
+            SetupExtras(root);SetupOverlay();SetupLinkScreen();SetupLogs();SetupLanguage();SetupUpdates();
             read.Click+=async (s,e)=>await ReadUsb(false);
             var test=(Button)root.FindName("Test");
             var reset=(Button)root.FindName("ResetTest");
@@ -402,6 +423,7 @@ namespace OpenSimJack.Plugin
             timer.Tick+=(s,e)=>Refresh();
 
             resume=()=>{
+                if(demo || stoppingReaders)return;
                 sessions.Stop();
                 if(pending!=null){pending=null;read.IsEnabled=true;currentUsb=null;}
                 ResetLinkLog();
@@ -421,6 +443,9 @@ namespace OpenSimJack.Plugin
                 Buttons();ShowState();
                 if(writing || !activated || end.IsCancellationRequested)return;
                 timer.Start();
+#if DEBUG
+                if(Simulating){Simulate();return;}
+#endif
                 sessions.Start(end,draining,monitor??Watch);
             };
             root.IsVisibleChanged+=(s,e)=>SyncVisibility();
@@ -452,6 +477,7 @@ namespace OpenSimJack.Plugin
             hidden=!visible;
             // Only the dispatcher cadence changes. HID readers retain their sample rate.
             timer.Interval=TimeSpan.FromMilliseconds(visible?40:200);
+            if(visible)OpenUpdates();
             if(writing){if(visible)UpdateUsb();return;}
             if(!visible){
                 lock(gate){
@@ -485,13 +511,14 @@ namespace OpenSimJack.Plugin
                 if(sensor){sensors=false;sensorError=code;sensorReason=msg;}else{online=false;axisError=code;reason=msg;}
             }
         }));
-        (bool,bool,bool,string,string,string,bool,bool,bool,bool,bool,bool,bool,string,bool,Visibility,Visibility,int,int,int,int,int) lastState;
+        (bool,bool,bool,string,string,string,bool,bool,bool,bool,bool,bool,bool,string,string,bool,Visibility,Visibility,int,int,int,int,int) lastState;
         void Refresh(){
             if(end.IsCancellationRequested){timer.Stop();return;}
             if(!hidden){
                 CheckLanguage();
                 if(clock.ElapsedMilliseconds>=nextStatus)RefreshLogStatus();
             }
+            if(UsbBlocked)return;
             lock(gate){
                 if(capture!=null && (lostCapture || !sensors || !online)){
                     protectedSerial=serial;loaded=false;autoRead.Reset();
@@ -547,7 +574,7 @@ namespace OpenSimJack.Plugin
                 }
                 if(hidden)return;
                 var state=(online,sensors,loaded,reason,sensorReason,L.Code,pending!=null,
-                    draining.IsCompleted,reading,writing,capture!=null,problem,conflict,readIssue,
+                    draining.IsCompleted,reading,writing,capture!=null,problem,conflict,readIssue,currentFirmware,
                     read.IsEnabled,shade.Visibility,editPage.Visibility,Channels,revision,
                     cards[0].ModelRevision,cards[1].ModelRevision,cards[2].ModelRevision);
                 if(!lastState.Equals(state)){

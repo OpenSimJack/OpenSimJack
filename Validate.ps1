@@ -18,3 +18,12 @@ if($LASTEXITCODE){exit 1}
 & ./Demo.ps1
 if($LASTEXITCODE){exit 1}
 & ./LogChecks.ps1
+if($LASTEXITCODE){exit 1}
+Set-Location $PSScriptRoot
+& $ms OpenSimJack.sln /t:Rebuild /p:Configuration=Debug /p:UseSharedCompilation=false /nr:false /v:minimal /nologo
+if($LASTEXITCODE){exit 1}
+& $c /nologo /out:smoke\UpdateChecks.exe /r:System.Net.Http.dll /r:System.Web.Extensions.dll smoke\UpdateChecks.cs OpenSimJack.Plugin\UpdateFeed.cs
+if($LASTEXITCODE){exit 1}
+./smoke/UpdateChecks.exe
+if($LASTEXITCODE){exit 1}
+& ./smoke/PreviewChecks.ps1

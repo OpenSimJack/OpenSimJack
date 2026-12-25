@@ -18,15 +18,14 @@ namespace OpenSimJack.SDK {
         public bool CanQuery => KnownId && KnownName && Revision==0x0200;
         public const string MinimumFirmware="2.5.1";
         // Extend only after hardware tests. A newer version is not implicitly supported.
-        static readonly string[] Verified={"2.5.1"};
+        static readonly string[] Verified={MinimumFirmware};
+        public static string ValidatedFirmware => string.Join(", ",Verified);
         public static string FirmwareWarning(string version){
             Version parsed;
             if(!Version.TryParse(version,out parsed) || parsed.Build<0 || parsed.Revision>=0 ||
                parsed.ToString()!=version)
                 return "Não foi possível confirmar o firmware. Clique em Atualizar para tentar novamente.";
-            if(parsed.CompareTo(new Version(MinimumFirmware))<0)
-                return "Firmware "+version+" incompatível. Versão mínima exigida "+MinimumFirmware+".";
-            if(!Verified.Contains(version))
+            if(parsed.CompareTo(new Version(MinimumFirmware))<0 || !Verified.Contains(version))
                 return "Firmware "+version+" ainda não validado. Ajustes bloqueados até a conclusão dos testes.";
             return null;
         }

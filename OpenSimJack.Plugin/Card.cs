@@ -40,7 +40,7 @@ namespace OpenSimJack.Plugin
             var p=new DockPanel();
             p.Children.Add(minus);DockPanel.SetDock(plus,Dock.Right);p.Children.Add(plus);if(field!=mass){field.MinWidth=35;field.Width=double.NaN;}p.Children.Add(field);return p;
         }
-        readonly TextBlock output=T("—",30),kg=T("— kg",19,Mint),preview=T("Saída prevista   —",13,Mint),liveInput=T("Entrada   —",13,Muted),level=T("2"),input=T("50%");
+        readonly TextBlock output=T("—",30),kg=T("— kg",19,Mint),preview=T("Saída   —",13,Mint),liveInput=T("Entrada   —",13,Muted),level=T("2"),input=T("50%");
         readonly TextBox bottom=Number(42),top=Number(42),mass=Number(52),point=Number(43);
         readonly Slider filter=new Slider{Minimum=0,Maximum=5,TickFrequency=1,IsSnapToTickEnabled=true};
         readonly Slider force=new Slider{Minimum=1,Maximum=200,TickFrequency=0.1,IsSnapToTickEnabled=true};

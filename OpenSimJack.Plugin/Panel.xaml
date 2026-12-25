@@ -100,6 +100,13 @@ Additional permission under GPLv3 section 7: see SIMHUB-EXCEPTION.md at the proj
    </ControlTemplate></Setter.Value></Setter>
   </Style>
  </ScrollViewer.Resources>
+ <DockPanel>
+  <Border Name="PreviewBanner" DockPanel.Dock="Top" Background="#332818" Padding="12,5" Visibility="Collapsed">
+   <DockPanel>
+    <Button Name="ExitDemo" DockPanel.Dock="Right" Foreground="#FFCA72" Padding="10,5" Margin="8,0,0,0" Visibility="Collapsed"/>
+    <TextBlock Name="PreviewLabel" Foreground="#FFCA72" VerticalAlignment="Center" FontWeight="SemiBold" TextWrapping="Wrap"/>
+   </DockPanel>
+  </Border>
  <Grid><DockPanel Name="Workspace" MaxWidth="1550" Margin="12,10"><StackPanel DockPanel.Dock="Top">
   <DockPanel>
    <Image Name="Mark" DockPanel.Dock="Left" Width="42" Height="37" Margin="0,0,10,0"/>
@@ -115,6 +122,16 @@ Additional permission under GPLv3 section 7: see SIMHUB-EXCEPTION.md at the proj
   </DockPanel>
   <Border Height="1" Background="#33414B" Margin="0,9"/>
 
+   <Border Name="UpdateBanner" Background="#132F30" BorderBrush="#27605C" BorderThickness="1" Visibility="Collapsed" Padding="10,5" CornerRadius="6" Margin="0,0,0,8">
+    <DockPanel>
+     <Button Name="DismissUpdate" DockPanel.Dock="Right" Content="×" Margin="6,0,0,0" Padding="7,3" VerticalAlignment="Center"/>
+     <WrapPanel VerticalAlignment="Center">
+      <TextBlock Name="UpdateTitle" FontWeight="SemiBold" Foreground="#C3FFF4" Margin="0,5,14,5" VerticalAlignment="Center" TextWrapping="Wrap"/>
+      <Button Name="DownloadUpdate" Background="#2DE2C5" Foreground="#101419" FontWeight="SemiBold" Margin="0,2,6,2" Padding="10,4"/>
+      <Button Name="UpdateNotes" Foreground="#2DE2C5" Margin="0,2" Padding="10,4"/>
+     </WrapPanel>
+    </DockPanel>
+   </Border>
    <StackPanel Name="Tools">
     <DockPanel>
    <Button Name="Read" DockPanel.Dock="Right" Foreground="#2DE2C5" Content="Atualizar" ToolTip="Reler os ajustes dos pedais"/>
@@ -178,6 +195,17 @@ Additional permission under GPLv3 section 7: see SIMHUB-EXCEPTION.md at the proj
     
    <Button Name="Browse" Content="Abrir pasta de backups" HorizontalAlignment="Left" Margin="40,8,0,0"/>
    <Border Height="1" Background="#33414B" Margin="0,14,0,5"/>
+   <Expander Name="UpdatesSection" Style="{StaticResource SettingsGroup}" Tag="M12,2 V15 M7,10 L12,15 L17,10 M3,15 V21 H21 V15" Margin="0,0,0,5">
+    <StackPanel Margin="29,3,0,10">
+     <CheckBox Name="AutoUpdates" Margin="0,2,0,8"/>
+     <TextBlock Name="UpdateDetail" TextWrapping="Wrap" Foreground="#B7C7D2"/>
+     <TextBlock Name="UpdateResult" TextWrapping="Wrap" Foreground="#BFF9EF" Margin="0,4"/>
+     <WrapPanel>
+      <Button Name="CheckUpdates" Foreground="#2DE2C5" Margin="0,3,8,3"/>
+      <Button Name="SettingsDownload" Visibility="Collapsed" Margin="0,3"/>
+     </WrapPanel>
+    </StackPanel>
+   </Expander>
    <Expander Name="InfoSection" Style="{StaticResource SettingsGroup}" Tag="M12,2 A10,10 0 1 1 11.99,2 Z M12,10 V17 M12,6 V8" Header="Informações do dispositivo" Foreground="#F3F6F8" FontSize="16">
     <StackPanel Margin="29,0,0,0"><TextBlock Name="DeviceDetails" Text="Aguardando identificação USB" TextWrapping="Wrap" Foreground="#B7C7D2" LineHeight="23"/>
     <UniformGrid Name="DeviceFields" Columns="3" Margin="0,6,0,0"/>
@@ -240,18 +268,22 @@ Additional permission under GPLv3 section 7: see SIMHUB-EXCEPTION.md at the proj
     </StackPanel>
    </WrapPanel>
   </DockPanel>
-  <TextBlock Name="Footer" TextWrapping="Wrap" Margin="0,13,0,0" Foreground="#AEBFCB" FontSize="12" Text="OpenSimJack 0.21.1 alpha"/>
+  <TextBlock Name="Footer" TextWrapping="Wrap" Margin="0,13,0,0" Foreground="#AEBFCB" FontSize="12" Text="OpenSimJack 0.23.0-beta.1"/>
  </StackPanel>
  </StackPanel>
 </ScrollViewer></DockPanel>
  <Grid Name="LinkScreen" Background="#D1080D12" Margin="0,66,0,0" Visibility="Collapsed">
   <Border MaxWidth="420" VerticalAlignment="Center" Margin="14" CornerRadius="10" Background="#181F26" BorderBrush="#3D4B55" BorderThickness="1" Padding="22,20">
+   <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
    <StackPanel>
     <TextBlock Name="LinkTitle" TextAlignment="Center" TextWrapping="Wrap" FontWeight="SemiBold" FontSize="20" Foreground="#F1F5F8"/>
     <ProgressBar Name="LinkProgress" Height="4" BorderThickness="0" Background="#33414B" Foreground="#2DE2C5" Margin="0,16,0,4"/>
     <TextBlock Name="LinkHint" Margin="0,10,0,0" TextAlignment="Center" TextWrapping="Wrap" Foreground="#C5D3DB" FontSize="14"/>
+    <Button Name="OpenDiscord" HorizontalAlignment="Center" Foreground="#2DE2C5" Margin="0,16,0,0" Padding="16,6" Visibility="Collapsed"/>
+    <Button Name="EnterDemo" HorizontalAlignment="Center" Margin="0,10,0,0" Padding="16,6" Visibility="Collapsed"/>
     <Button Name="RetryRead" HorizontalAlignment="Center" Foreground="#2DE2C5" Margin="0,16,0,0" Padding="16,6" Visibility="Collapsed"/>
    </StackPanel>
+   </ScrollViewer>
   </Border>
  </Grid>
  <Grid Name="Shade" Background="#C8080D12" Visibility="Collapsed" KeyboardNavigation.TabNavigation="Cycle">
@@ -288,4 +320,4 @@ Additional permission under GPLv3 section 7: see SIMHUB-EXCEPTION.md at the proj
    </Border>
   </ScrollViewer>
  </Grid>
- </Grid></ScrollViewer>
+ </Grid></DockPanel></ScrollViewer>

@@ -8,12 +8,14 @@ Preserve existing notices and add your own attribution where appropriate. For a 
 
 ## Testing
 
-1. Follow the [build instructions](README.md#build-and-test). Use synthetic reports for protocol changes.
+1. Use synthetic reports for protocol changes.
 2. Add a regression test for each fix. For USB writes, check device identity, firmware, CRC, cancellation, timeouts and readback. Never retry an unconfirmed write automatically.
 3. For UI changes, exercise all six languages and the narrow layout. Check navigation with unsaved edits and reconnection after physical signal loss.
 4. State which tests you ran and whether any physical device was involved. Distinguish simulated results from hardware observations.
 
 ## Reporting problems
+
+Use [Discord](https://discord.gg/2UTfEWSp27) for support. Choose #help for questions, #bug-reporting for reproducible problems and #feature-requests for proposals.
 
 Include the plugin and SimHub versions, controller revision, firmware, expected behavior and reproduction steps. Remove serial numbers, personal paths and profile names from attachments. Do not upload raw USB captures or backups to a public issue. Verify the contents of diagnostic archives before sharing.
 
