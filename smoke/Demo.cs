@@ -35,6 +35,8 @@ class Smoke {
     visibility.Invoke(d,new object[]{false});
     if(starts!=0)throw new Exception("USB started before first opening");
     visibility.Invoke(d,new object[]{true});
+    if(starts!=0)throw new Exception("USB before consent");
+    ((Button)root.FindName("PrivacyNo")).RaiseEvent(new System.Windows.RoutedEventArgs(Button.ClickEvent));
     if(starts!=2)throw new Exception("Missing first monitors");
     Console.WriteLine("Lazy USB startup OK");
     var writingFlag=dt.GetField("writing",flags);
@@ -524,12 +526,30 @@ class Smoke {
     Func<int,Pedal> liveModel=i=>(Pedal)ct.GetProperty("Model").GetValue(cards[i],null);
     Func<Pedal[]> screen=()=>(Pedal[])dt.GetMethod("ScreenItems",flags).Invoke(d,null);
     Action<byte[],int[],Pedal[]> written=(bytes,indices,shown)=>{
-        dt.GetMethod("AcceptWrite",flags).Invoke(d,new object[]{bytes,indices,shown});
+        dt.GetMethod("AcceptWrite",flags).Invoke(d,new object[]{bytes,indices,shown,true});
         field("writeReturnSerial").SetValue(d,"TEST1");
     };
     reload(usb,"TEST1");
     field("online").SetValue(d,true);field("sensors").SetValue(d,true);
     field("loaded").SetValue(d,true);
+    var metricsField=field("telemetry");
+    var previousMetrics=metricsField.GetValue(d);
+    var metricsType=previousMetrics.GetType();
+    foreach(var selection in new[]{new[]{0},new[]{1},new[]{2},new[]{0,1,2}}){
+        var metrics=Activator.CreateInstance(metricsType,flags,null,new object[]{null,life.Token,null,null},null);
+        metricsField.SetValue(d,metrics);
+        metricsType.GetMethod("Choose",flags).Invoke(metrics,new object[]{true});
+        metricsType.GetMethod("Observe",flags).Invoke(metrics,new object[]{false});
+        field("writeAfterConsent").SetValue(d,true);
+        foreach(bool sent in new[]{false,true}){
+            dt.GetMethod("AcceptWrite",flags).Invoke(d,new object[]{usb,selection,screen(),sent});
+            if((int)metricsType.GetField("stage",flags).GetValue(metrics)!=(sent?2:1))
+                throw new Exception("Verified write milestone "+selection[0]+" sent="+sent);
+        }
+    }
+    metricsField.SetValue(d,previousMetrics);
+    field("writeAfterConsent").SetValue(d,false);
+    Console.WriteLine("First verified write: each individual pedal and batch OK");
     liveModel(0).Bottom=7;
     liveModel(1).Target=90;
     liveModel(2).Filter=4;

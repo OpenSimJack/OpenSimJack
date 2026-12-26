@@ -26,4 +26,8 @@ if($LASTEXITCODE){exit 1}
 if($LASTEXITCODE){exit 1}
 ./smoke/UpdateChecks.exe
 if($LASTEXITCODE){exit 1}
+& $c /nologo /out:smoke\TelemetryChecks.exe /r:System.Net.Http.dll /r:System.Web.Extensions.dll smoke\TelemetryChecks.cs OpenSimJack.Plugin\Telemetry.cs
+if($LASTEXITCODE){exit 1}
+./smoke/TelemetryChecks.exe
+if($LASTEXITCODE){exit 1}
 & ./smoke/PreviewChecks.ps1

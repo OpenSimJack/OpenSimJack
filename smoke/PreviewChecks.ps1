@@ -12,6 +12,7 @@ foreach ($mode in 'Debug','Release'){
         if($LASTEXITCODE){throw "compile $mode"}
         .\PreviewChecks.exe $mode
         if($LASTEXITCODE){throw "preview $mode"}
+        Copy-Item .\privacy-*.png -Destination $PSScriptRoot -Force
         Copy-Item .\demo-*.png -Destination $PSScriptRoot -Force
         Copy-Item .\settings.png -Destination "$PSScriptRoot\settings-$mode.png" -Force
         Copy-Item .\entry.png -Destination "$PSScriptRoot\entry-$mode.png" -Force

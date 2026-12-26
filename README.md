@@ -4,11 +4,13 @@
 
 Configure SimJack pedals in SimHub on Windows. OpenSimJack is free and open source.
 
-## [Download OpenSimJack 0.23.0 Beta 1 for Windows (.zip)](https://github.com/OpenSimJack/OpenSimJack/releases/download/v0.23.0-beta.1/OpenSimJack-0.23.0-beta.1.zip)
+## [Download OpenSimJack 0.23.0 Beta 2 for Windows (.zip)](https://github.com/OpenSimJack/OpenSimJack/releases/download/v0.23.0-beta.2/OpenSimJack-0.23.0-beta.2.zip)
 
-On the [release page](https://github.com/OpenSimJack/OpenSimJack/releases/tag/v0.23.0-beta.1), under **Assets**, choose **OpenSimJack-0.23.0-beta.1.zip**. The **Source code** archives are for developers.
+On the [release page](https://github.com/OpenSimJack/OpenSimJack/releases/tag/v0.23.0-beta.2), under **Assets**, choose **OpenSimJack-0.23.0-beta.2.zip**. The **Source code** archives are for developers.
 
 The ZIP contains just `OpenSimJack.Plugin.dll` and `OpenSimJack.SDK.dll` at the top level. Both are required. All six languages are built in.
+
+Usage sharing is optional. Change your choice in **Settings → Privacy**.
 
 > **Beta** · Only firmware **2.5.1** has been validated for writing settings. Check your controller before making changes.
 
@@ -39,9 +41,9 @@ Writing requires a single identifiable controller and a valid serial number. Old
 ## Installation
 
 1. Install SimHub separately. Close your simulator, SimJack Control and SimHub completely.
-2. Extract `OpenSimJack-0.23.0-beta.1.zip`. If you have an older `User.SimJack.dll`, move it outside the SimHub folder.
+2. Extract `OpenSimJack-0.23.0-beta.2.zip`. If you have an older `User.SimJack.dll`, move it outside the SimHub folder.
 3. Copy **both DLLs** directly into the folder containing `SimHubWPF.exe`, usually `C:\Program Files (x86)\SimHub\`. No subfolder or JSON files are required.
-4. Start SimHub, enable OpenSimJack and open its panel. Wait for the first reading. Press and release each pedal separately to check its response.
+4. Start SimHub, enable OpenSimJack and open its panel. Choose whether to share usage data and wait for the first reading. Press and release each pedal separately to check its response.
 
 ## Updates, rollback and removal
 

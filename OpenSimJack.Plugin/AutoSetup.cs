@@ -247,6 +247,7 @@ namespace OpenSimJack.Plugin {
                 log?.Add(Severity.INFO,"USB settings read, CRC valid");
                 if(conflict)Failure("USB verification","readback","Settings conflict",readStart,detected,fw);
                 Identify(detected,fw,true);
+                if(Writable)telemetry.Observe(writeAfterConsent && late && !conflict);
                 loaded=online && sensors;
                 footer.Text=PluginVersion+"    •    Firmware "+(fw??L["status.unavailable"]);
                 footer.ToolTip=fw==null?L["status.could_not_verify_version_over_usb"]:L["status.version_read_from_pedals_over_usb"];

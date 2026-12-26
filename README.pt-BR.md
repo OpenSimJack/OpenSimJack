@@ -4,11 +4,13 @@
 
 Configure seus pedais SimJack pelo SimHub no Windows. O OpenSimJack é gratuito e de código aberto.
 
-## [Baixar OpenSimJack 0.23.0 Beta 1 para Windows (.zip)](https://github.com/OpenSimJack/OpenSimJack/releases/download/v0.23.0-beta.1/OpenSimJack-0.23.0-beta.1.zip)
+## [Baixar OpenSimJack 0.23.0 Beta 2 para Windows (.zip)](https://github.com/OpenSimJack/OpenSimJack/releases/download/v0.23.0-beta.2/OpenSimJack-0.23.0-beta.2.zip)
 
-Na [página da versão](https://github.com/OpenSimJack/OpenSimJack/releases/tag/v0.23.0-beta.1), em **Assets**, escolha **OpenSimJack-0.23.0-beta.1.zip**. Os arquivos **Source code** são para desenvolvedores.
+Na [página da versão](https://github.com/OpenSimJack/OpenSimJack/releases/tag/v0.23.0-beta.2), em **Assets**, escolha **OpenSimJack-0.23.0-beta.2.zip**. Os arquivos **Source code** são para desenvolvedores.
 
 O ZIP contém apenas `OpenSimJack.Plugin.dll` e `OpenSimJack.SDK.dll` na raiz. As duas DLLs são necessárias. Os seis idiomas já estão incluídos.
+
+O compartilhamento é opcional. Altere sua escolha em **Configurações → Privacidade**.
 
 > **Beta** · Até agora, apenas o firmware **2.5.1** foi validado para gravação. Confira sua controladora antes de fazer alterações.
 
@@ -39,9 +41,9 @@ A gravação exige uma única controladora identificável e um número de série
 ## Instalação
 
 1. Instale o SimHub separadamente. Feche por completo o simulador, o SimJack Control e o SimHub.
-2. Extraia `OpenSimJack-0.23.0-beta.1.zip`. Se encontrar a DLL antiga `User.SimJack.dll`, mova-a para fora da pasta do SimHub.
+2. Extraia `OpenSimJack-0.23.0-beta.2.zip`. Se encontrar a DLL antiga `User.SimJack.dll`, mova-a para fora da pasta do SimHub.
 3. Copie **as duas DLLs** diretamente para a pasta de `SimHubWPF.exe`, normalmente `C:\Program Files (x86)\SimHub\`. Não é necessário criar subpastas nem copiar arquivos JSON.
-4. Inicie o SimHub, habilite o OpenSimJack e abra o painel do plugin. Aguarde a primeira leitura. Pressione e solte cada pedal separadamente para conferir a resposta.
+4. Inicie o SimHub, habilite o OpenSimJack e abra o painel do plugin. Escolha se deseja compartilhar dados de uso e aguarde a primeira leitura. Pressione e solte cada pedal separadamente para conferir a resposta.
 
 ## Atualização, retorno e desinstalação
 

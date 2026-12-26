@@ -107,7 +107,7 @@ Additional permission under GPLv3 section 7: see SIMHUB-EXCEPTION.md at the proj
     <TextBlock Name="PreviewLabel" Foreground="#FFCA72" VerticalAlignment="Center" FontWeight="SemiBold" TextWrapping="Wrap"/>
    </DockPanel>
   </Border>
- <Grid><DockPanel Name="Workspace" MaxWidth="1550" Margin="12,10"><StackPanel DockPanel.Dock="Top">
+ <Grid><Grid Name="MainContent"><DockPanel Name="Workspace" MaxWidth="1550" Margin="12,10"><StackPanel DockPanel.Dock="Top">
   <DockPanel>
    <Image Name="Mark" DockPanel.Dock="Left" Width="42" Height="37" Margin="0,0,10,0"/>
    <TextBlock DockPanel.Dock="Left" Name="Brand" Text="OpenSimJack" FontFamily="Segoe UI Black" FontStyle="Italic" FontSize="28" VerticalAlignment="Center"/>
@@ -206,6 +206,15 @@ Additional permission under GPLv3 section 7: see SIMHUB-EXCEPTION.md at the proj
      </WrapPanel>
     </StackPanel>
    </Expander>
+   <Expander Name="PrivacySection" Style="{StaticResource SettingsGroup}" Tag="M12,2 L21,6 V12 Q21,18 12,22 Q3,18 3,12 V6 Z M8,12 L11,15 16,9" Margin="0,0,0,5">
+    <StackPanel Margin="29,5,0,10">
+     <CheckBox Name="PrivacyEnabled" Margin="0,2,0,8"/>
+     <TextBlock Name="PrivacyLast" TextWrapping="Wrap" Foreground="#C5D3DB"/>
+     <TextBlock Name="PrivacyError" TextWrapping="Wrap" Foreground="#FFCA72"/>
+     <Button Name="PrivacyMore" HorizontalAlignment="Left" Margin="0,8,0,5" Foreground="#2DE2C5"/>
+     <TextBlock Name="PrivacyDetails" Visibility="Collapsed" TextWrapping="Wrap" Foreground="#C5D3DB"/>
+    </StackPanel>
+   </Expander>
    <Expander Name="InfoSection" Style="{StaticResource SettingsGroup}" Tag="M12,2 A10,10 0 1 1 11.99,2 Z M12,10 V17 M12,6 V8" Header="Informações do dispositivo" Foreground="#F3F6F8" FontSize="16">
     <StackPanel Margin="29,0,0,0"><TextBlock Name="DeviceDetails" Text="Aguardando identificação USB" TextWrapping="Wrap" Foreground="#B7C7D2" LineHeight="23"/>
     <UniformGrid Name="DeviceFields" Columns="3" Margin="0,6,0,0"/>
@@ -268,7 +277,7 @@ Additional permission under GPLv3 section 7: see SIMHUB-EXCEPTION.md at the proj
     </StackPanel>
    </WrapPanel>
   </DockPanel>
-  <TextBlock Name="Footer" TextWrapping="Wrap" Margin="0,13,0,0" Foreground="#AEBFCB" FontSize="12" Text="OpenSimJack 0.23.0-beta.1"/>
+  <TextBlock Name="Footer" TextWrapping="Wrap" Margin="0,13,0,0" Foreground="#AEBFCB" FontSize="12" Text="OpenSimJack 0.23.0-beta.2"/>
  </StackPanel>
  </StackPanel>
 </ScrollViewer></DockPanel>
@@ -315,6 +324,25 @@ Additional permission under GPLv3 section 7: see SIMHUB-EXCEPTION.md at the proj
       <Button Name="Reconnect" Content="Tentar reconectar" Margin="4" Foreground="#2DE2C5"/>
       <Button Name="UseUsb" Content="Carregar ajustes dos pedais" Margin="4"/>
       <Button Name="KeepLocal" Content="Manter ajustes locais" Margin="4" Foreground="#2DE2C5"/>
+     </WrapPanel>
+    </StackPanel>
+   </Border>
+  </ScrollViewer>
+ </Grid>
+ </Grid>
+ <Grid Name="PrivacyPrompt" Visibility="Collapsed" Background="#EA0C1116" KeyboardNavigation.TabNavigation="Cycle">
+  <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" VerticalContentAlignment="Center" Padding="12">
+   <Border Background="#181F26" CornerRadius="10" BorderBrush="#35736F" BorderThickness="1" Name="ConsentCard" Padding="22" MaxWidth="510">
+    <StackPanel>
+     <TextBlock Name="PrivacyHeading" TextWrapping="Wrap" FontWeight="SemiBold" FontSize="21"/>
+     <TextBlock Name="PrivacyIntro" TextWrapping="Wrap" Margin="0,13,0,12" Foreground="#D4DFE5"/>
+     <Border Background="#102B30" CornerRadius="6" Padding="12">
+      <TextBlock Name="PrivacyData" TextWrapping="Wrap" LineHeight="22" Foreground="#ADFFF3"/>
+     </Border>
+     <TextBlock Name="PrivacyNote" TextWrapping="Wrap" Margin="0,14,0,15" Foreground="#D4DFE5"/>
+     <WrapPanel HorizontalAlignment="Right">
+      <Button Name="PrivacyNo" Margin="4" Padding="16,7"/>
+      <Button Name="PrivacyYes" Margin="4" Padding="16,7" Foreground="#2DE2C5"/>
      </WrapPanel>
     </StackPanel>
    </Border>

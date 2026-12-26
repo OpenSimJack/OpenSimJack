@@ -11,7 +11,7 @@ using System.Windows.Automation;
 
 namespace OpenSimJack.Plugin {
  internal sealed partial class Dashboard {
-    const string InstalledVersion="0.23.0-beta.1";
+    const string InstalledVersion="0.23.0-beta.2";
     ReleaseVersion updateVersion=ReleaseVersion.Parse(InstalledVersion);
     UpdateCache updates=new UpdateCache();
     bool checkingUpdates,updateReady,automatic=true;

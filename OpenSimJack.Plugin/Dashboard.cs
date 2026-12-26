@@ -288,6 +288,7 @@ namespace OpenSimJack.Plugin
             Buttons();
             if(mark!=revision || !write.IsEnabled)return;
             if(Logging(Severity.INFO))log.Add(Severity.INFO,Channel(index)+" USB write requested");
+            writeAfterConsent=telemetry.Consent==true;
             writing=true;expectedWrite=planned;protectedSerial=id;
             sticky=false;Notify(L["usb.writing_and_verifying_settings_keep_the_cable"],Kind.Busy);
             backup.IsEnabled=false;
@@ -320,7 +321,7 @@ namespace OpenSimJack.Plugin
                 else log?.Add(Severity.INFO,"USB write verified, readback matched and CRC valid");
                 failureLabel=result==null?(Func<string>)(()=>action()+" · "+L.WriteError(fault.Code,sent!=0)):null;
                 writeStatus.Text=failureLabel?.Invoke()??"";
-                if(result!=null)AcceptWrite(result,selectedChannels,items);
+                if(result!=null)AcceptWrite(result,selectedChannels,items,sent!=0);
             }catch(Exception ex){Failure(Channel(index)+" USB write",job.Phase,UsbFault.Classify(ex).ToString(),usbStart);failureLabel=null;writeStatus.Text=L.Error(ex.Message);}
             finally{
                 if(Logging(Severity.DEBUG))log.Add(Severity.DEBUG,"USB write duration_ms="+(clock.ElapsedMilliseconds-usbStart));
@@ -346,7 +347,9 @@ namespace OpenSimJack.Plugin
                 }
             }
         }
-        void AcceptWrite(byte[] result,int[] channels,Pedal[] items){
+        void AcceptWrite(byte[] result,int[] channels,Pedal[] items,bool sent){
+            // The SDK verified the readback. Count the first write independently of UI refresh and channel count.
+            if(sent && writeAfterConsent && !UsbBlocked)telemetry.Observe(true);
             original=result;
             foreach(int i in channels){
                 baseline[i]=Pedal.Decode(result,i);
@@ -407,7 +410,7 @@ namespace OpenSimJack.Plugin
             SetupProfiles(root);
             drop.Click+=(s,e)=>{if(UsbBlocked)return;Set(baseline);if(original!=null)MatchUsbProfile();else SelectProfile(null);};
             SetupLayout(root,Path.Combine(Path.GetDirectoryName(SettingPath),"clutch.settings"));
-            SetupExtras(root);SetupOverlay();SetupLinkScreen();SetupLogs();SetupLanguage();SetupUpdates();
+            SetupExtras(root);SetupOverlay();SetupLinkScreen();SetupLogs();SetupLanguage();SetupUpdates();SetupPrivacy(monitor!=null);
             read.Click+=async (s,e)=>await ReadUsb(false);
             var test=(Button)root.FindName("Test");
             var reset=(Button)root.FindName("ResetTest");
@@ -477,7 +480,11 @@ namespace OpenSimJack.Plugin
             hidden=!visible;
             // Only the dispatcher cadence changes. HID readers retain their sample rate.
             timer.Interval=TimeSpan.FromMilliseconds(visible?40:200);
-            if(visible)OpenUpdates();
+            if(visible){
+                if(!PrivacyReady())return;
+                telemetry.Open();
+                OpenUpdates();
+            }
             if(writing){if(visible)UpdateUsb();return;}
             if(!visible){
                 lock(gate){

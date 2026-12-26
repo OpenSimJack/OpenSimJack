@@ -2,9 +2,17 @@
 
 [Instalação](../README.pt-BR.md) · [English](UserGuide.md) · [Discord](https://discord.gg/2UTfEWSp27)
 
+## Compartilhamento opcional de dados de uso
+
+Ao abrir o painel pela primeira vez após instalar a Beta 2, você pode permitir ou recusar o envio sem perder recursos. Em **Configurações → Privacidade**, é possível mudar a escolha e consultar o último envio bem-sucedido.
+
+Com sua autorização, o plugin envia um identificador aleatório da instalação e informa se já detectou uma controladora compatível e se já confirmou uma gravação individual ou conjunta. Ao desativar o compartilhamento, os envios param e os dados anteriores são mantidos.
+
+O plugin envia os dados ao receber sua autorização, quando cada evento ocorre pela primeira vez e ao abrir o painel após pelo menos 24 horas da última tentativa. O envio não inclui nome, número de série, perfis ou ajustes dos pedais.
+
 ## Antes de alterar os ajustes
 
-Feche o SimJack Control e o simulador. A primeira abertura do painel inicia o monitoramento USB. Aguarde a leitura e confira a controladora e o firmware na engrenagem. Salve um perfil com os ajustes atuais. Para guardar uma cópia específica da controladora, ative o backup automático antes da gravação nas configurações. Ele começa desligado.
+Feche o SimJack Control e o simulador. O monitoramento USB começa após sua escolha sobre o envio de dados de uso. Aguarde a leitura e confira a controladora e o firmware na engrenagem. Salve um perfil com os ajustes atuais. Para guardar uma cópia específica da controladora, ative o backup automático antes da gravação nas configurações. Ele começa desligado.
 
 Se o firmware não puder ser confirmado, use **Atualizar**. Se a versão ainda não foi validada, explore a interface em **Modo demonstração** ou informe a versão no Discord. Os ajustes da demonstração são temporários. Saia da demonstração para retomar a detecção.
 

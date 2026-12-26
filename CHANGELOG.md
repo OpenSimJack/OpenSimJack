@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.23.0-beta.2
+
+## Optional usage sharing
+
+When you first open the panel after installing Beta 2, choose whether to share usage data. Either choice gives you full access to the same features. You can change your choice and check the last successful send in **Settings → Privacy**.
+
+With permission, OpenSimJack sends a random installation ID and two milestones. These indicate whether a compatible controller has been detected and whether a write to one or more pedals has been verified. Turning sharing off stops future sends. Previously sent data is retained.
+
+## Compartilhamento opcional de dados de uso
+
+Ao abrir o painel pela primeira vez após instalar a Beta 2, você pode permitir ou recusar o envio sem perder recursos. Em **Configurações → Privacidade**, é possível mudar a escolha e consultar o último envio bem-sucedido.
+
+Com sua autorização, o plugin envia um identificador aleatório da instalação e informa se já detectou uma controladora compatível e se já confirmou uma gravação individual ou conjunta. Ao desativar o compartilhamento, os envios param e os dados anteriores são mantidos.
+
 ## 0.23.0-beta.1
 
 ### First public beta

@@ -164,7 +164,7 @@ namespace OpenSimJack.Plugin {
         }
         foreach(var card in cards)card.Relabel();
         Identify(controller,currentFirmware,loaded);
-        ShowState();Responsive();UpdateLinkScreen();RefreshLogStatus();RenderUpdates();
+        ShowState();Responsive();UpdateLinkScreen();RefreshLogStatus();RenderUpdates();RenderPrivacy();
     }
     static readonly Lazy<string> hostVersion=new Lazy<string>(DetectHost);
     static string DetectHost(){

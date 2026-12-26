@@ -56,6 +56,24 @@ class PreviewChecks {
             };
             Require(!(bool)field("updateReady"),"early update check");
             visible(true);
+            Require(starts==0 && !(bool)field("updateReady") && ((Grid)root.FindName("PrivacyPrompt")).Visibility==Visibility.Visible,"consent first");
+            if(scenario=="missing"){
+                foreach(var locale in new[]{"de-DE","es-ES","fr-FR","it-IT","en-US","pt-BR"}){
+                    type.GetMethod("ApplyLanguage",flags).Invoke(d,new object[]{locale,null,"en-US"});
+                    draw("privacy-"+locale);
+                    if(!debug){
+                        var consentCard=(Border)root.FindName("ConsentCard");
+                        Require(consentCard.ActualHeight<680 && consentCard.ActualHeight-consentCard.Child.RenderSize.Height<=48,"compact consent "+locale);
+                        root.Measure(new Size(445,260));root.Arrange(new Rect(0,0,445,260));root.UpdateLayout();
+                        var scroll=(ScrollViewer)consentCard.Parent;
+                        Require(scroll.ScrollableHeight>0,"scrollable consent "+locale);
+                        scroll.ScrollToBottom();root.UpdateLayout();
+                        Require(button("PrivacyYes").TranslatePoint(new Point(0,button("PrivacyYes").ActualHeight),root).Y<=260,"reachable consent "+locale);
+                        scroll.ScrollToTop();root.UpdateLayout();
+                    }
+                }
+            }
+            click(scenario=="missing"?"PrivacyYes":"PrivacyNo");
             var banner=(Border)root.FindName("UpdateBanner");
             Require((banner.Visibility==Visibility.Visible)==(debug && update.StartsWith("0.")),"banner "+scenario);
             if(debug && scenario=="unknown"){
@@ -107,6 +125,11 @@ class PreviewChecks {
                     type.GetMethod("ApplyLanguage",flags).Invoke(d,new object[]{"pt-BR",null,"en-US"});
                     draw("entry");
                     click("Settings");
+                    ((Expander)root.FindName("PrivacySection")).IsExpanded=true;
+                    click("PrivacyMore");
+                    ((ScrollViewer)root.FindName("Body")).ScrollToEnd();
+                    draw("privacy-settings");
+                    ((Expander)root.FindName("PrivacySection")).IsExpanded=false;
                     ((Expander)root.FindName("UpdatesSection")).IsExpanded=true;
                     ((ScrollViewer)root.FindName("Body")).ScrollToEnd();
                     draw("settings");

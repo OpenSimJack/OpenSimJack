@@ -2,9 +2,17 @@
 
 [Installation](../README.md) · [Português](UserGuide.pt-BR.md) · [Discord](https://discord.gg/2UTfEWSp27)
 
+## Optional usage sharing
+
+When you first open the panel after installing Beta 2, choose whether to share usage data. Either choice gives you full access to the same features. You can change your choice and check the last successful send in **Settings → Privacy**.
+
+With permission, OpenSimJack sends a random installation ID and two milestones. These indicate whether a compatible controller has been detected and whether a write to one or more pedals has been verified. Turning sharing off stops future sends. Previously sent data is retained.
+
+The plugin sends data when you opt in, when each milestone is first reached and when you open the panel at least 24 hours after the last attempt. The payload excludes names, serial numbers, profiles and pedal settings.
+
 ## Before changing settings
 
-Close SimJack Control and your simulator. Opening the OpenSimJack panel for the first time starts USB monitoring. Wait for a successful read. Check the controller and firmware under the gear icon. Save a profile for your current settings. For a device-specific backup, enable automatic backup before writing in settings. It is off by default.
+Close SimJack Control and your simulator. USB monitoring starts after you make your usage sharing choice. Wait for a successful read. Check the controller and firmware under the gear icon. Save a profile for your current settings. For a device-specific backup, enable automatic backup before writing in settings. It is off by default.
 
 If firmware cannot be confirmed, use **Refresh**. If the firmware is unvalidated, use **Demo mode** to explore the interface or report the version on Discord. Demo changes are temporary. Exit demo to resume device detection.
 
